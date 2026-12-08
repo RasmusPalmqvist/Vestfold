@@ -1,0 +1,49 @@
+VannforekomstID;Vannforekomstnavn;Fylker;Vannkategori;Kjemisk tilstand;Økologisk tilstand;Kommuner
+0101000030-1-C;Torbjørnskjær;Østfold, Vestfold, Sverige (grensevann);Kystvann;Dårlig;Dårlig;Sokkelen sør for 62gr N, Fredrikstad, Hvaler, Færder, Sverige (grensevann)
+0101040500-C;Naverfjorden;Vestfold;Kystvann;Ikke klassifisert;God;Larvik
+0101040400-4-C;Viksfjorden;Vestfold;Kystvann;Dårlig;Moderat;Larvik
+0101040400-3-C;Viksfjorden indre;Vestfold;Kystvann;Dårlig;Svært dårlig;Larvik
+0101040300-4-C;Stavern;Vestfold;Kystvann;Dårlig;Moderat;Larvik
+0101040300-3-C;Larviksfjorden;Vestfold;Kystvann;Dårlig;Moderat;Larvik
+0101040200-2-C;Sandefjordsfjorden-ytre;Vestfold;Kystvann;Dårlig;Moderat;Sandefjord, Larvik
+0101040200-1-C;Sandefjordsfjorden-indre;Vestfold;Kystvann;Dårlig;Ikke relevant;Sandefjord
+0101040100-C;Mefjorden;Vestfold;Kystvann;Dårlig;Moderat;Sandefjord
+0110000200-C;Nevlunghavn - Havnebukta;Vestfold;Kystvann;God;God;Larvik
+0110000100-C;Hummerbakkfjorden;Vestfold;Kystvann;Ikke klassifisert;God;Larvik
+0110000033-2-C;Langesundsbukta - Rognsfjorden;Vestfold, Telemark;Kystvann;Dårlig;God;Larvik, Bamble
+0110000033-1-C;Langesundsbukta-indre;Vestfold, Telemark;Kystvann;Dårlig;Moderat;Larvik, Bamble, Kragerø
+0110000030-C;Langesundsbukta-ytre;Vestfold, Telemark;Kystvann;Ikke klassifisert;God;Larvik, Bamble, Kragerø
+0101020200-2-C;Midtre Oslofjord - Vest;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Moss, Horten, Tønsberg
+0101020200-1-C;Midtre Oslofjord - Øst;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Moss, Horten, Tønsberg
+0101020101-2-C;Ytre Oslofjord - Øst;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Moss, Fredrikstad, Råde, Tønsberg, Færder
+0101020101-1-C;Ytre Oslofjord - Vest;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Fredrikstad, Råde, Tønsberg, Færder
+0101000032-4-C;Nordre og Søndre Søster;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Fredrikstad, Hvaler, Færder
+0101000032-3-C;Tjøme;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Fredrikstad, Færder
+0101000031-C;Svenner - Rauer;Vestfold;Kystvann;Dårlig;God;Sandefjord, Larvik
+0101000030-2-C;Færder;Østfold, Vestfold;Kystvann;Dårlig;Moderat;Fredrikstad, Hvaler, Sandefjord, Larvik, Færder
+0110010802-C;Langesundsfjorden - Dypingen;Vestfold, Telemark;Kystvann;Dårlig;Moderat;Larvik, Porsgrunn, Bamble
+0110010801-C;Langesundsfjorden;Vestfold, Telemark;Kystvann;Dårlig;Moderat;Larvik, Porsgrunn, Bamble
+0110010300-C;Håøyafjorden;Vestfold, Telemark;Kystvann;Dårlig;Dårlig;Larvik, Porsgrunn
+0110010200-C;Mørjefjorden;Vestfold, Telemark;Kystvann;Dårlig;God;Larvik, Porsgrunn
+0110010100-C;Helgeroafjorden;Vestfold;Kystvann;God;Svært god;Larvik
+0101030800-C;Røssesundet;Vestfold;Kystvann;Dårlig;Moderat;Færder
+0101030700-C;Vrengen;Vestfold;Kystvann;Dårlig;Moderat;Færder
+0101030600-C;Tjøme - Holtekjærkilen;Vestfold;Kystvann;Dårlig;Moderat;Færder
+0101030500-C;Sandøsund;Vestfold;Kystvann;Dårlig;Moderat;Færder
+0101030400-C;Årøysund - Hvasser;Vestfold;Kystvann;Dårlig;Moderat;Færder
+0101030300-C;Huikjæla;Vestfold;Kystvann;God;Moderat;Færder
+0101030200-C;Husøyflaket;Vestfold;Kystvann;Dårlig;Moderat;Tønsberg, Færder
+0101030102-2-C;Tønsbergfjorden-ytre;Vestfold;Kystvann;Dårlig;Moderat;Sandefjord, Færder
+0101030102-1-C;Tønsbergfjorden - Tjømekjæla;Vestfold;Kystvann;Dårlig;Moderat;Sandefjord, Færder
+0101030101-6-C;Vestfjorden-søndre;Vestfold;Kystvann;Dårlig;Moderat;Sandefjord, Færder
+0101030101-5-C;Vestfjorden-nordre;Vestfold;Kystvann;Dårlig;Dårlig;Tønsberg, Sandefjord, Færder
+0101030101-3-C;Byfjorden;Vestfold;Kystvann;Dårlig;God;Tønsberg, Færder
+0101030101-2-C;Kanalen;Vestfold;Kystvann;Dårlig;Ikke relevant;Tønsberg, Færder
+0101030101-1-C;Træla;Vestfold;Kystvann;Dårlig;Moderat;Tønsberg, Færder
+0101021100-C;Horten indre havn;Vestfold;Kystvann;Dårlig;Moderat;Horten
+0101021000-2-C;Langøya;Akershus, Buskerud, Vestfold;Kystvann;Dårlig;Moderat;Asker, Drammen, Horten, Holmestrand
+0101021000-1-C;Breiangen-vest;Akershus, Vestfold;Kystvann;Dårlig;Moderat;Asker, Horten, Holmestrand
+0101020900-C;Sandebukta;Vestfold;Kystvann;Dårlig;Moderat;Holmestrand
+0101020802-C;Drammensfjorden-ytre;Akershus, Buskerud, Vestfold;Kystvann;Dårlig;Moderat;Asker, Drammen, Holmestrand
+0101020300-2-C;Breiangen-øst;Østfold, Akershus, Vestfold;Kystvann;Dårlig;Moderat;Moss, Asker, Vestby, Horten
+0101020300-1-C;Hårfagrebåen - Hortenskrakken;Østfold, Akershus, Vestfold;Kystvann;Dårlig;Moderat;Moss, Asker, Horten
