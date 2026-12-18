@@ -7,16 +7,16 @@ import aiohttp
 BASE_URL = "https://statistikk-data.fhi.no/api/open/v1/"
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_SUBFOLDERS = ("04_Klima og ressursforvaltning", "Helse")
+DEFAULT_SUBFOLDERS = ("0_Annet", "Bærekraft")
 
 TABLES = [
     {
         "source_id": "nokkel",
         "table_id": 403,
-        "filename": "lavinntekt.csv",
+        "filename": "lavinntekt_baerekraft.csv",
         "subfolders": DEFAULT_SUBFOLDERS,
         "remove_max_row_count": True,
-        "vestfold_all_levels": True,
+        "vestfold_and_norway": True,
         "last_n_years": 1,
         "filters": {
             "MEASURE_TYPE": ("all", ["*"]),
@@ -79,8 +79,11 @@ def _dedupe_pairs(pairs: list[tuple[str, str]]) -> list[tuple[str, str]]:
     return result
 
 
-def get_all_vestfold_geo_codes(dimensions_payload: dict | list) -> list[tuple[str, str]]:
-    """Collect all GEO categories (across all hierarchy levels) matching Vestfold."""
+def get_vestfold_and_norway_geo_codes(
+    dimensions_payload: dict | list,
+    include_norway: bool = True,
+) -> list[tuple[str, str]]:
+    """Collect Vestfold (county + municipalities) and optionally national (Norway) GEO codes."""
     dims = (
         dimensions_payload.get("dimensions", [])
         if isinstance(dimensions_payload, dict)
@@ -93,7 +96,17 @@ def get_all_vestfold_geo_codes(dimensions_payload: dict | list) -> list[tuple[st
     if not geo_dim:
         return []
 
-    matches: list[tuple[str, str]] = []
+    vestfold_matches: list[tuple[str, str]] = []
+    norway_matches: list[tuple[str, str]] = []
+
+    def is_national_node(val: str, lbl: str) -> bool:
+        lbl_low = lbl.strip().lower()
+        return (
+            val.strip() == "0"
+            or "hele landet" in lbl_low
+            or lbl_low in {"norge", "norway"}
+            or lbl_low.startswith("norge ")
+        )
 
     def walk(categories: list[dict] | None, inside_vestfold: bool = False) -> None:
         if not categories:
@@ -101,15 +114,29 @@ def get_all_vestfold_geo_codes(dimensions_payload: dict | list) -> list[tuple[st
         for cat in categories:
             if not isinstance(cat, dict):
                 continue
-            val = str(cat.get("value", ""))
-            lbl = str(cat.get("label", ""))
-            is_vestfold_node = inside_vestfold or ("vestfold" in lbl.lower())
+            val = str(cat.get("value", "")).strip()
+            lbl = str(cat.get("label", "")).strip()
+            lbl_low = lbl.lower()
+
+            is_vestfold_node = inside_vestfold or ("vestfold" in lbl_low)
             if is_vestfold_node:
-                matches.append((val, lbl))
-            walk(cat.get("children"), inside_vestfold=is_vestfold_node)
+                vestfold_matches.append((val, lbl))
+            elif include_norway and is_national_node(val, lbl):
+                norway_matches.append((val, lbl))
+
+            # Do not walk into other counties' children unless already inside Vestfold
+            children = cat.get("children")
+            if is_vestfold_node or not inside_vestfold:
+                walk(children, inside_vestfold=is_vestfold_node)
 
     walk(geo_dim.get("categories"), inside_vestfold=False)
-    return _dedupe_pairs(matches)
+    combined = vestfold_matches + (norway_matches if include_norway else [])
+    return _dedupe_pairs(combined)
+
+
+def get_all_vestfold_geo_codes(dimensions_payload: dict | list) -> list[tuple[str, str]]:
+    """Collect all GEO categories (across all hierarchy levels) matching Vestfold."""
+    return get_vestfold_and_norway_geo_codes(dimensions_payload, include_norway=False)
 
 
 def get_last_n_year_codes(
@@ -129,7 +156,6 @@ def get_last_n_year_codes(
         if isinstance(d, dict) and d.get("code")
     }
 
-    # Prefer explicit YEAR / TIME dimension codes first, then fall back to label matching
     preferred_codes = ["YEAR", "TIME"]
     time_dim = None
     for code in preferred_codes:
@@ -170,7 +196,6 @@ def get_last_n_year_codes(
     collect_values(time_dim.get("categories"))
     unique_values = list(dict.fromkeys(raw_values))
 
-    # Sort numerically when values are years/integers, otherwise lexicographically
     if unique_values and all(v.isdigit() for v in unique_values):
         sorted_values = sorted(unique_values, key=lambda v: int(v))
     else:
@@ -243,7 +268,18 @@ async def export_single_table(session: aiohttp.ClientSession, config: dict) -> N
         print(f"[SKIP] {source_id}/{table_id}: empty sample query returned.")
         return
 
-    if config.get("vestfold_all_levels"):
+    if config.get("vestfold_and_norway"):
+        geo_matches = get_vestfold_and_norway_geo_codes(dimensions, include_norway=True)
+        if not geo_matches:
+            raise RuntimeError(
+                f"No Vestfold or Norway GEO codes found in {source_id}/{table_id}."
+            )
+        geo_codes = [code for code, _ in geo_matches]
+        print(
+            f"Found {len(geo_codes)} GEO codes (Vestfold + Norge): {geo_matches}"
+        )
+        filters["GEO"] = ("item", geo_codes)
+    elif config.get("vestfold_all_levels"):
         vestfold_matches = get_all_vestfold_geo_codes(dimensions)
         if not vestfold_matches:
             raise RuntimeError(f"No Vestfold GEO codes found in {source_id}/{table_id}.")
